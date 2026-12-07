@@ -1,5 +1,5 @@
 // Offline cache. App shell: network-first (so updates arrive), CDN assets: cache-first, map tiles: cache as you browse.
-const V="japon-202612071721";
+const V="japon-202612071724";
 const SHELL=["./","index.html","data.enc.json","manifest.webmanifest","icon-192.png","icon-180.png",
  "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{}))))); self.skipWaiting();});
